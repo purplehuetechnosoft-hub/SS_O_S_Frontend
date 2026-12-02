@@ -1,0 +1,81 @@
+{% extends "admin/base.html" %}
+{% block title %}Profile{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>Profile</h1>
+    <p>Public identity shown on the homepage.</p>
+  </div>
+</div>
+
+<form method="post" enctype="multipart/form-data" class="panel panel-pad form-grid">
+  {% include 'csrf.html' %}
+  <div class="form-grid two">
+    <div class="field">
+      <label for="full_name">Full name</label>
+      <input id="full_name" name="full_name" value="{{ profile.full_name }}" required>
+    </div>
+    <div class="field">
+      <label for="headline">Headline</label>
+      <input id="headline" name="headline" value="{{ profile.headline }}" required>
+    </div>
+  </div>
+  <div class="field">
+    <label for="tagline">Tagline</label>
+    <input id="tagline" name="tagline" value="{{ profile.tagline }}" required>
+  </div>
+  <div class="field">
+    <label for="about_text">About</label>
+    <textarea id="about_text" name="about_text" style="min-height:180px">{{ profile.about_text }}</textarea>
+  </div>
+  <div class="form-grid two">
+    <div class="field">
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" value="{{ profile.email }}">
+    </div>
+    <div class="field">
+      <label for="phone">Phone</label>
+      <input id="phone" name="phone" value="{{ profile.phone }}">
+    </div>
+  </div>
+  <div class="field">
+    <label for="location">Location</label>
+    <input id="location" name="location" value="{{ profile.location }}">
+  </div>
+  <div class="form-grid two">
+    <div class="field">
+      <label for="github_url">GitHub URL</label>
+      <input id="github_url" name="github_url" value="{{ profile.github_url }}">
+    </div>
+    <div class="field">
+      <label for="linkedin_url">LinkedIn URL</label>
+      <input id="linkedin_url" name="linkedin_url" value="{{ profile.linkedin_url }}">
+    </div>
+  </div>
+  <div class="form-grid two">
+    <div class="field">
+      <label for="twitter_url">Twitter / X URL</label>
+      <input id="twitter_url" name="twitter_url" value="{{ profile.twitter_url }}">
+    </div>
+    <div class="field">
+      <label for="website_url">Website URL</label>
+      <input id="website_url" name="website_url" value="{{ profile.website_url }}">
+    </div>
+  </div>
+  <div class="form-grid two">
+    <div class="field">
+      <label for="avatar">Avatar image</label>
+      <input id="avatar" name="avatar" type="file" accept="image/*">
+      {% if profile.avatar_path %}<p class="muted" style="margin:0.4rem 0 0">Current: {{ profile.avatar_path }}</p>{% endif %}
+    </div>
+    <div class="field">
+      <label for="resume">Resume (PDF / image)</label>
+      <input id="resume" name="resume" type="file" accept=".pdf,image/*">
+      {% if profile.resume_path %}<p class="muted" style="margin:0.4rem 0 0">Current: {{ profile.resume_path }}</p>{% endif %}
+    </div>
+  </div>
+  <div class="form-actions">
+    <button class="btn btn-primary" type="submit">Save profile</button>
+  </div>
+</form>
+{% endblock %}

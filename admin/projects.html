@@ -1,0 +1,52 @@
+{% extends "admin/base.html" %}
+{% block title %}Projects{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>Projects</h1>
+    <p>Portfolio items on the public site.</p>
+  </div>
+  <a class="btn btn-primary" href="{{ url_for('admin_project_new') }}">Add project</a>
+</div>
+
+<div class="panel">
+  <div class="table-wrap">
+    {% if projects %}
+    <table class="data">
+      <thead>
+        <tr><th></th><th>Title</th><th>Featured</th><th>Visible</th><th>Order</th><th></th></tr>
+      </thead>
+      <tbody>
+        {% for p in projects %}
+        <tr>
+          <td>
+            {% if p.image_path %}
+            <img class="preview-thumb" src="{{ url_for('static', filename=p.image_path) }}" alt="">
+            {% else %}
+            <span class="muted">—</span>
+            {% endif %}
+          </td>
+          <td>
+            <strong>{{ p.title }}</strong><br>
+            <span class="muted">{{ p.summary[:80] }}{% if p.summary|length > 80 %}…{% endif %}</span>
+          </td>
+          <td><span class="pill {{ 'on' if p.featured else 'off' }}">{{ 'Yes' if p.featured else 'No' }}</span></td>
+          <td><span class="pill {{ 'on' if p.is_visible else 'off' }}">{{ 'Yes' if p.is_visible else 'No' }}</span></td>
+          <td>{{ p.sort_order }}</td>
+          <td class="row-actions">
+            <a class="btn btn-sm btn-secondary" href="{{ url_for('admin_project_edit', project_id=p.id) }}">Edit</a>
+            <form method="post" action="{{ url_for('admin_project_delete', project_id=p.id) }}" data-confirm="Delete this project?">
+              {% include 'csrf.html' %}
+              <button class="btn btn-sm btn-danger" type="submit">Delete</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <div class="empty">No projects yet. <a href="{{ url_for('admin_project_new') }}">Add one</a>.</div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

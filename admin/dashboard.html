@@ -1,0 +1,46 @@
+{% extends "admin/base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>Dashboard</h1>
+    <p>Overview of your profile site content.</p>
+  </div>
+  <a class="btn btn-secondary" href="{{ url_for('home') }}" target="_blank" rel="noopener">Open site</a>
+</div>
+
+<div class="stat-grid">
+  <div class="stat"><div class="label">Skills</div><div class="value">{{ stats.skills }}</div></div>
+  <div class="stat"><div class="label">Projects</div><div class="value">{{ stats.projects }}</div></div>
+  <div class="stat"><div class="label">Experience</div><div class="value">{{ stats.experiences }}</div></div>
+  <div class="stat"><div class="label">Unread</div><div class="value">{{ stats.unread }}</div></div>
+</div>
+
+<div class="panel">
+  <div class="panel-pad" style="display:flex;justify-content:space-between;align-items:center">
+    <strong>Recent messages</strong>
+    <a class="btn btn-sm btn-secondary" href="{{ url_for('admin_messages') }}">All messages</a>
+  </div>
+  <div class="table-wrap">
+    {% if recent %}
+    <table class="data">
+      <thead>
+        <tr><th>From</th><th>Subject</th><th>When</th><th></th></tr>
+      </thead>
+      <tbody>
+        {% for m in recent %}
+        <tr>
+          <td>{{ m.name }}{% if not m.is_read %} <span class="pill on">new</span>{% endif %}</td>
+          <td>{{ m.subject or '—' }}</td>
+          <td class="muted">{{ m.created_at }}</td>
+          <td><a class="btn btn-sm btn-secondary" href="{{ url_for('admin_message_view', msg_id=m.id) }}">View</a></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <div class="empty">No messages yet.</div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

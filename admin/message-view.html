@@ -1,0 +1,23 @@
+{% extends "admin/base.html" %}
+{% block title %}Message{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>{{ message.subject or 'Message' }}</h1>
+    <p>From {{ message.name }} · {{ message.created_at }}</p>
+  </div>
+  <div class="row-actions">
+    <a class="btn btn-secondary" href="mailto:{{ message.email }}?subject=Re:%20{{ message.subject or 'Hello' }}">Reply</a>
+    <a class="btn btn-secondary" href="{{ url_for('admin_messages') }}">Back</a>
+  </div>
+</div>
+
+<div class="panel panel-pad">
+  <p class="muted" style="margin:0">{{ message.email }}</p>
+  <div class="message-body">{{ message.body }}</div>
+  <form method="post" action="{{ url_for('admin_message_delete', msg_id=message.id) }}" data-confirm="Delete this message?" style="margin-top:1.5rem">
+    {% include 'csrf.html' %}
+    <button class="btn btn-danger" type="submit">Delete message</button>
+  </form>
+</div>
+{% endblock %}

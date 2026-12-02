@@ -1,0 +1,43 @@
+{% extends "admin/base.html" %}
+{% block title %}Skills{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>Skills</h1>
+    <p>Manage skill bars on the public site.</p>
+  </div>
+  <a class="btn btn-primary" href="{{ url_for('admin_skill_new') }}">Add skill</a>
+</div>
+
+<div class="panel">
+  <div class="table-wrap">
+    {% if skills %}
+    <table class="data">
+      <thead>
+        <tr><th>Name</th><th>Category</th><th>Level</th><th>Order</th><th>Visible</th><th></th></tr>
+      </thead>
+      <tbody>
+        {% for s in skills %}
+        <tr>
+          <td>{{ s.name }}</td>
+          <td>{{ s.category }}</td>
+          <td>{{ s.level }}%</td>
+          <td>{{ s.sort_order }}</td>
+          <td><span class="pill {{ 'on' if s.is_visible else 'off' }}">{{ 'Yes' if s.is_visible else 'No' }}</span></td>
+          <td class="row-actions">
+            <a class="btn btn-sm btn-secondary" href="{{ url_for('admin_skill_edit', skill_id=s.id) }}">Edit</a>
+            <form method="post" action="{{ url_for('admin_skill_delete', skill_id=s.id) }}" data-confirm="Delete this skill?">
+              {% include 'csrf.html' %}
+              <button class="btn btn-sm btn-danger" type="submit">Delete</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <div class="empty">No skills yet. <a href="{{ url_for('admin_skill_new') }}">Add one</a>.</div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

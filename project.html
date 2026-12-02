@@ -1,0 +1,29 @@
+{% extends "base-public.html" %}
+{% block content %}
+<section class="project-hero">
+  <div class="wrap">
+    <a class="back-link" href="{{ url_for('home') }}#work">← Back to work</a>
+    <h1>{{ project.title }}</h1>
+    <p class="hero-line" style="animation:none;opacity:1;transform:none">{{ project.summary }}</p>
+    {% if project.tech_stack %}<p class="project-tech">{{ project.tech_stack }}</p>{% endif %}
+    <div class="hero-cta" style="animation:none;opacity:1;transform:none;margin-top:1.5rem">
+      {% if project.project_url %}
+      <a class="btn btn-primary" href="{{ project.project_url }}" target="_blank" rel="noopener">Visit project</a>
+      {% endif %}
+      {% if project.github_url %}
+      <a class="btn btn-ghost" href="{{ project.github_url }}" target="_blank" rel="noopener">Source</a>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% if project.image_path %}
+<div class="wrap" style="margin-bottom:2rem">
+  <div class="project-visual" style="aspect-ratio:21/9">
+    <img src="{{ url_for('static', filename=project.image_path) }}" alt="{{ project.title }}">
+  </div>
+</div>
+{% endif %}
+<div class="wrap">
+  <div class="project-body">{{ project.description }}</div>
+</div>
+{% endblock %}

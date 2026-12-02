@@ -1,0 +1,6 @@
+# Deny script execution in upload directory (cPanel / Apache)
+<FilesMatch "\.(?i:php|phtml|php3|php4|php5|php7|phps|cgi|pl|py|asp|aspx|sh)$">
+  Require all denied
+</FilesMatch>
+Options -ExecCGI
+RemoveHandler .php .phtml .php3 .php4 .php5 .php7 .phps .cgi .pl .py

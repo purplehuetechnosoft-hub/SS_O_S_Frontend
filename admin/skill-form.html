@@ -1,0 +1,42 @@
+{% extends "admin/base.html" %}
+{% block title %}{{ 'Edit' if skill else 'New' }} skill{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>{{ 'Edit' if skill else 'New' }} skill</h1>
+    <p>Shown on the Skills section.</p>
+  </div>
+</div>
+
+<form method="post" class="panel panel-pad form-grid">
+  {% include 'csrf.html' %}
+  <div class="form-grid two">
+    <div class="field">
+      <label for="name">Name</label>
+      <input id="name" name="name" required value="{{ skill.name if skill else '' }}">
+    </div>
+    <div class="field">
+      <label for="category">Category</label>
+      <input id="category" name="category" value="{{ skill.category if skill else 'General' }}">
+    </div>
+  </div>
+  <div class="form-grid two">
+    <div class="field">
+      <label for="level">Level (0–100)</label>
+      <input id="level" name="level" type="number" min="0" max="100" value="{{ skill.level if skill else 70 }}">
+    </div>
+    <div class="field">
+      <label for="sort_order">Sort order</label>
+      <input id="sort_order" name="sort_order" type="number" value="{{ skill.sort_order if skill else 0 }}">
+    </div>
+  </div>
+  <div class="field checkbox">
+    <input id="is_visible" name="is_visible" type="checkbox" {% if not skill or skill.is_visible %}checked{% endif %}>
+    <label for="is_visible">Visible on site</label>
+  </div>
+  <div class="form-actions">
+    <button class="btn btn-primary" type="submit">Save</button>
+    <a class="btn btn-secondary" href="{{ url_for('admin_skills') }}">Cancel</a>
+  </div>
+</form>
+{% endblock %}

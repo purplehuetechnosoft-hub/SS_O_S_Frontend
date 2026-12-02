@@ -1,0 +1,42 @@
+{% extends "admin/base.html" %}
+{% block title %}Experience{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div>
+    <h1>Experience</h1>
+    <p>Roles and companies on the timeline.</p>
+  </div>
+  <a class="btn btn-primary" href="{{ url_for('admin_experience_new') }}">Add experience</a>
+</div>
+
+<div class="panel">
+  <div class="table-wrap">
+    {% if experiences %}
+    <table class="data">
+      <thead>
+        <tr><th>Role</th><th>Company</th><th>Dates</th><th>Visible</th><th></th></tr>
+      </thead>
+      <tbody>
+        {% for e in experiences %}
+        <tr>
+          <td>{{ e.role_title }}</td>
+          <td>{{ e.company }}</td>
+          <td class="muted">{{ e.start_date }} — {{ e.end_date }}</td>
+          <td><span class="pill {{ 'on' if e.is_visible else 'off' }}">{{ 'Yes' if e.is_visible else 'No' }}</span></td>
+          <td class="row-actions">
+            <a class="btn btn-sm btn-secondary" href="{{ url_for('admin_experience_edit', exp_id=e.id) }}">Edit</a>
+            <form method="post" action="{{ url_for('admin_experience_delete', exp_id=e.id) }}" data-confirm="Delete this entry?">
+              {% include 'csrf.html' %}
+              <button class="btn btn-sm btn-danger" type="submit">Delete</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+    <div class="empty">No experience yet. <a href="{{ url_for('admin_experience_new') }}">Add one</a>.</div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

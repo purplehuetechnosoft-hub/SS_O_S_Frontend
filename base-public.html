@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ settings.get('site_title', profile.full_name ~ ' — Portfolio') }}</title>
+  <meta name="description" content="{{ settings.get('meta_description', profile.tagline) }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/site.css') }}">
+</head>
+<body>
+  <div class="bg-atmosphere" aria-hidden="true"></div>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+  <div class="flash-stack" role="status">
+    {% for category, message in messages %}
+    <div class="flash {{ category }}">{{ message }}</div>
+    {% endfor %}
+  </div>
+  {% endif %}
+  {% endwith %}
+
+  <header class="site-nav">
+    <div class="wrap inner">
+      <a class="brand" href="{{ url_for('home') }}">{{ profile.full_name.split()[0] }}<span>.</span></a>
+      <button class="nav-toggle" type="button" data-nav-toggle aria-label="Menu">Menu</button>
+      <ul class="nav-links" data-nav-links>
+        <li><a href="{{ url_for('home') }}#about">About</a></li>
+        <li><a href="{{ url_for('home') }}#skills">Skills</a></li>
+        <li><a href="{{ url_for('home') }}#work">Work</a></li>
+        <li><a href="{{ url_for('home') }}#experience">Experience</a></li>
+        <li><a href="{{ url_for('home') }}#contact">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap inner">
+      <p>&copy; {{ profile.full_name }}{% if settings.get('footer_text') %} — {{ settings.get('footer_text') }}{% endif %}</p>
+      <div class="socials">
+        {% if profile.github_url %}<a href="{{ profile.github_url }}" target="_blank" rel="noopener">GitHub</a>{% endif %}
+        {% if profile.linkedin_url %}<a href="{{ profile.linkedin_url }}" target="_blank" rel="noopener">LinkedIn</a>{% endif %}
+        {% if profile.twitter_url %}<a href="{{ profile.twitter_url }}" target="_blank" rel="noopener">Twitter</a>{% endif %}
+      </div>
+    </div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/site.js') }}"></script>
+</body>
+</html>

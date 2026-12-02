@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Admin{% endblock %} — Profile Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+</head>
+<body>
+  {% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+  <div class="flash-stack" role="status">
+    {% for category, message in messages %}
+    <div class="flash {{ category }}">{{ message }}</div>
+    {% endfor %}
+  </div>
+  {% endif %}
+  {% endwith %}
+
+  <div class="admin-shell">
+    <aside class="sidebar" data-sidebar>
+      <div class="sidebar-top">
+        <a class="sidebar-brand" href="{{ url_for('admin_dashboard') }}">Studio<span>Admin</span></a>
+        <button type="button" class="sidebar-toggle" data-sidebar-toggle>Menu</button>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="{{ url_for('admin_dashboard') }}" class="{{ 'is-active' if request.endpoint == 'admin_dashboard' }}">Dashboard</a>
+        <a href="{{ url_for('admin_profile') }}" class="{{ 'is-active' if request.endpoint == 'admin_profile' }}">Profile</a>
+        <a href="{{ url_for('admin_skills') }}" class="{{ 'is-active' if 'skill' in (request.endpoint or '') }}">Skills</a>
+        <a href="{{ url_for('admin_projects') }}" class="{{ 'is-active' if 'project' in (request.endpoint or '') }}">Projects</a>
+        <a href="{{ url_for('admin_experiences') }}" class="{{ 'is-active' if 'experience' in (request.endpoint or '') }}">Experience</a>
+        <a href="{{ url_for('admin_messages') }}" class="{{ 'is-active' if 'message' in (request.endpoint or '') }}">
+          Messages
+          {% if unread_count %}<span class="badge">{{ unread_count }}</span>{% endif %}
+        </a>
+        <a href="{{ url_for('admin_settings') }}" class="{{ 'is-active' if request.endpoint == 'admin_settings' }}">Settings</a>
+      </nav>
+      <div class="sidebar-foot">
+        <a href="{{ url_for('home') }}" target="_blank" rel="noopener">View public site ↗</a>
+        <a href="{{ url_for('admin_logout') }}">Sign out</a>
+      </div>
+    </aside>
+    <div class="admin-main">
+      {% block content %}{% endblock %}
+    </div>
+  </div>
+  <script src="{{ url_for('static', filename='js/admin.js') }}"></script>
+</body>
+</html>

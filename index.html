@@ -1,0 +1,184 @@
+{% extends "base-public.html" %}
+{% block content %}
+
+<section class="hero">
+  <div class="wrap">
+    <h1 class="hero-brand">{{ profile.full_name.split()[0] }}{% if profile.full_name.split()|length > 1 %} <em>{{ profile.full_name.split()[1:]|join(' ') }}</em>{% endif %}</h1>
+    <p class="hero-line">{{ profile.tagline }}</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="#work">View selected work</a>
+      <a class="btn btn-ghost" href="#contact">Get in touch</a>
+      {% if profile.resume_path %}
+      <a class="btn btn-ghost" href="{{ url_for('static', filename=profile.resume_path) }}" target="_blank" rel="noopener">Resume</a>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<section class="section" id="about">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2>About</h2>
+      <p>{{ profile.headline }}</p>
+    </div>
+    <div class="about-grid reveal">
+      <div>
+        <div class="about-text">{{ profile.about_text }}</div>
+      </div>
+      <aside class="about-meta">
+        <div class="avatar-frame">
+          {% if profile.avatar_path %}
+          <img src="{{ url_for('static', filename=profile.avatar_path) }}" alt="{{ profile.full_name }}">
+          {% else %}
+          <div class="avatar-placeholder">{{ profile.full_name[0] }}</div>
+          {% endif %}
+        </div>
+        {% if profile.location %}
+        <dl class="meta-row">
+          <dt>Based in</dt>
+          <dd>{{ profile.location }}</dd>
+        </dl>
+        {% endif %}
+        {% if profile.email %}
+        <dl class="meta-row">
+          <dt>Email</dt>
+          <dd><a href="mailto:{{ profile.email }}">{{ profile.email }}</a></dd>
+        </dl>
+        {% endif %}
+        {% if profile.phone %}
+        <dl class="meta-row">
+          <dt>Phone</dt>
+          <dd>{{ profile.phone }}</dd>
+        </dl>
+        {% endif %}
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="skills">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2>Skills</h2>
+      <p>Tools and crafts I use day to day.</p>
+    </div>
+    {% if categories %}
+    <div class="skill-filters reveal">
+      <button type="button" class="filter-btn is-active" data-filter="all">All</button>
+      {% for cat in categories %}
+      <button type="button" class="filter-btn" data-filter="{{ cat }}">{{ cat }}</button>
+      {% endfor %}
+    </div>
+    {% endif %}
+    <div class="skills-list reveal">
+      {% for skill in skills %}
+      <div class="skill-row" data-category="{{ skill.category }}">
+        <div class="skill-name">{{ skill.name }}</div>
+        <div class="skill-bar"><span data-level="{{ skill.level }}"></span></div>
+        <div class="skill-level">{{ skill.level }}%</div>
+      </div>
+      {% else %}
+      <p class="muted">Skills will appear here once added in the admin dashboard.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section" id="work">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2>Selected work</h2>
+      <p>A few projects that show how I think and ship.</p>
+    </div>
+    <div class="project-list">
+      {% for project in projects %}
+      <a class="project-item reveal" href="{{ url_for('project_detail', slug=project.slug) }}">
+        <div>
+          <h3 class="project-title">{{ project.title }}</h3>
+          <p class="project-summary">{{ project.summary }}</p>
+          {% if project.tech_stack %}<div class="project-tech">{{ project.tech_stack }}</div>{% endif %}
+        </div>
+        <div class="project-visual">
+          {% if project.image_path %}
+          <img src="{{ url_for('static', filename=project.image_path) }}" alt="">
+          {% else %}
+          <div class="project-visual-fallback">{{ '%02d'|format(loop.index) }}</div>
+          {% endif %}
+        </div>
+      </a>
+      {% else %}
+      <p class="muted reveal">Projects will appear here once published from the admin dashboard.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section" id="experience">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2>Experience</h2>
+      <p>Where I’ve practiced the craft.</p>
+    </div>
+    <div class="timeline">
+      {% for exp in experiences %}
+      <article class="timeline-item reveal">
+        <div class="timeline-dates">{{ exp.start_date }}{% if exp.end_date %} — {{ exp.end_date }}{% endif %}</div>
+        <div>
+          <h3 class="timeline-role">{{ exp.role_title }}</h3>
+          <p class="timeline-company">{{ exp.company }}{% if exp.location %} · {{ exp.location }}{% endif %}</p>
+          {% if exp.description %}<p class="timeline-desc">{{ exp.description }}</p>{% endif %}
+        </div>
+      </article>
+      {% else %}
+      <p class="muted reveal">Experience entries will show here from the admin dashboard.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section" id="contact">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2>Contact</h2>
+      <p>Have a project in mind? Send a short note.</p>
+    </div>
+    <div class="contact-grid reveal">
+      <div>
+        {% if profile.email %}
+        <dl class="meta-row">
+          <dt>Email</dt>
+          <dd><a href="mailto:{{ profile.email }}">{{ profile.email }}</a></dd>
+        </dl>
+        {% endif %}
+        {% if profile.location %}
+        <dl class="meta-row">
+          <dt>Location</dt>
+          <dd>{{ profile.location }}</dd>
+        </dl>
+        {% endif %}
+      </div>
+      <form class="contact-form" action="{{ url_for('contact') }}" method="post">
+        {% include 'csrf.html' %}
+        <div class="field">
+          <label for="name">Name</label>
+          <input id="name" name="name" type="text" required maxlength="120" autocomplete="name">
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" required maxlength="160" autocomplete="email">
+        </div>
+        <div class="field">
+          <label for="subject">Subject</label>
+          <input id="subject" name="subject" type="text" maxlength="200">
+        </div>
+        <div class="field">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" required maxlength="5000"></textarea>
+        </div>
+        <button class="btn btn-primary" type="submit">Send message</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
